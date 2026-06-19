@@ -1,0 +1,249 @@
+{
+  "skill": "dummy-data-pack",
+  "assertions": [
+    {
+      "id": "has_frontmatter_name",
+      "type": "regex",
+      "description": "skill.md에 name 필드가 dummy-data-pack이어야 한다",
+      "pattern": "^name:\\s*dummy-data-pack",
+      "expected": true
+    },
+    {
+      "id": "description_has_triggers",
+      "type": "regex",
+      "description": "description에 트리거 키워드가 5개 이상 포함되어야 한다",
+      "pattern": "더미데이터|실습 더미|스몰 프로젝트 기획|실습 아이디어|더미 패키지|실습 데이터 만들어|dummy data pack",
+      "expected": true
+    },
+    {
+      "id": "description_has_boundary",
+      "type": "regex",
+      "description": "description에 경계 조건(lecture-notion, curriculum-transform, survey-analysis 분리)이 명시되어야 한다",
+      "pattern": "lecture-notion.*사용|curriculum-transform.*사용|survey-analysis.*사용",
+      "expected": true
+    },
+    {
+      "id": "has_4axis_guide",
+      "type": "regex",
+      "description": "실습 4축(분석/양식/RAG/운영 데이터) 가이드가 명시되어야 한다",
+      "pattern": "분석.*양식.*RAG.*운영 데이터|4축",
+      "expected": true
+    },
+    {
+      "id": "has_realism_checklist",
+      "type": "regex",
+      "description": "현실성 체크리스트(분포·도메인 키워드·다양성)가 명시되어야 한다",
+      "pattern": "현실성 체크리스트|분포 패턴|도메인 키워드",
+      "expected": true
+    },
+    {
+      "id": "has_volume_guide",
+      "type": "regex",
+      "description": "포맷별 분량 기준(xlsx 500줄, pdf 10쪽 이상)이 명시되어야 한다",
+      "pattern": "500줄.*10쪽|10쪽 이상.*500줄|500줄 내외|10쪽 이상",
+      "expected": true
+    },
+    {
+      "id": "has_nfc_rule",
+      "type": "regex",
+      "description": "NFC 정규화 처리 규칙이 명시되어야 한다",
+      "pattern": "NFC 정규화|unicodedata.normalize",
+      "expected": true
+    },
+    {
+      "id": "has_python_hwpx_pin",
+      "type": "regex",
+      "description": "python-hwpx 2.9.1 vs hwpx 1.1.1(placeholder) 함정이 명시되어야 한다",
+      "pattern": "python-hwpx.*2\\.9\\.1|hwpx.*1\\.1\\.1.*placeholder|placeholder.*hwpx",
+      "expected": true
+    },
+    {
+      "id": "has_korean_font_rule",
+      "type": "regex",
+      "description": "macOS reportlab은 .ttf 한글 폰트만 사용 가능하다는 규칙이 명시되어야 한다",
+      "pattern": "\\.ttf.*\\.otf|otf.*postscript|ttf만|NanumGothic\\.ttf",
+      "expected": true
+    },
+    {
+      "id": "has_planning_gate",
+      "type": "regex",
+      "description": "기획안 보고 → 사용자 승인 게이트가 명시되어야 한다",
+      "pattern": "사용자 승인 게이트|승인 없이.*제작 단계 진입 금지|기획안 보고",
+      "expected": true
+    },
+    {
+      "id": "has_dummy_in_filename_rule",
+      "type": "regex",
+      "description": "파일명(제목)에 '더미'를 반드시 포함하는 규칙이 명시되어야 한다",
+      "pattern": "파일명[^\\n]{0,20}더미[^\\n]{0,16}포함|\\(더미\\)",
+      "expected": true
+    },
+    {
+      "id": "has_no_content_marker_rule",
+      "type": "regex",
+      "description": "파일 내용(시트명·헤더·셀·본문)에 '더미'·'샘플' 등 표식을 넣지 않는 규칙이 명시되어야 한다",
+      "pattern": "더미 표식 절대 금지|표식을[^\\n]{0,8}절대 넣지 않는다|표식 삽입 절대 금지",
+      "expected": true
+    },
+    {
+      "id": "has_mapping_md_artifact",
+      "type": "regex",
+      "description": "산출물에 첨부 매핑 md(<프로젝트>_더미데이터_첨부매핑.md)가 명시되어야 한다",
+      "pattern": "더미데이터_첨부매핑\\.md|첨부 매핑 md",
+      "expected": true
+    },
+    {
+      "id": "skill_md_length",
+      "type": "length",
+      "description": "skill.md가 500줄 이하여야 한다",
+      "check": "lines <= 500",
+      "expected": true
+    },
+    {
+      "id": "has_doc_format_no_txt",
+      "type": "regex",
+      "description": "문서형 더미는 txt 금지(docx/pdf/md/hwpx)",
+      "pattern": "txt.{0,2}로 만들지 않는다",
+      "expected": true
+    },
+    {
+      "id": "has_data_format_by_job",
+      "type": "regex",
+      "description": "데이터 더미는 IT 포함 항상 xlsx",
+      "pattern": "항상[^\\n]{0,8}xlsx",
+      "expected": true
+    },
+    {
+      "id": "has_xlsx_formatting",
+      "type": "regex",
+      "description": "xlsx는 헤더 색·볼드·테두리 + 칸너비 자동 서식 적용",
+      "pattern": "헤더 행.{0,8}채움색|칸 너비.{0,16}자동",
+      "expected": true
+    },
+    {
+      "id": "has_12step_volume_rule",
+      "type": "regex",
+      "description": "초급 12단계 흐름용 더미 분량 기준(월 10~15건 × 12개월 = 120~180행)이 명시되어야 한다",
+      "pattern": "120~180행|월 10~15건|12단계",
+      "expected": true
+    },
+    {
+      "id": "has_12step_raw_sheet_rule",
+      "type": "regex",
+      "description": "초급 12단계용 더미에 집계·요약 시트 금지 규칙이 명시되어야 한다",
+      "pattern": "raw 단일 시트|집계.*요약 시트.*금지|집계·요약 시트.*포함 금지",
+      "expected": true
+    },
+    {
+      "id": "has_multi_dummy_consistency_rule",
+      "type": "regex",
+      "description": "한 강의 다종 더미의 행수대·헤더 서식·기준 연도 통일 규칙이 명시되어야 한다",
+      "pattern": "행수대 통일|기준 연도 통일|다종 더미.{0,10}일관성",
+      "expected": true
+    },
+    {
+      "id": "has_column_logic_integrity_rule",
+      "type": "regex",
+      "description": "칼럼 간 논리 정합성(상태↔날짜, 합계=세부 합) 규칙이 명시되어야 한다",
+      "pattern": "칼럼 간 논리 정합성|논리 정합성|칼럼 간 논리 모순 금지",
+      "expected": true
+    },
+    {
+      "id": "has_executive_dummy_rule",
+      "type": "regex",
+      "description": "임원·리더 대상 전사 조망형 더미 가이드가 명시되어야 한다",
+      "pattern": "임원.*더미|전사 조망형|임원·리더",
+      "expected": true
+    },
+    {
+      "id": "has_multi_job_toggle_mapping",
+      "type": "regex",
+      "description": "직무별 다종 더미를 노션 토글에 매핑하는 규칙이 명시되어야 한다",
+      "pattern": "토글.{0,10}매핑|직무.{0,8}토글|부서별 토글",
+      "expected": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario_interview_first",
+      "type": "scenario",
+      "description": "기업·직무 정보 없이 호출 시 인터뷰부터 시작",
+      "prompt": "더미데이터 패키지 만들어줘",
+      "expectations": [
+        "AskUserQuestion으로 기업·직무·교육 시간 인터뷰 시작",
+        "한 번에 몰아 묻지 않고 2~3개씩 나눠 질문",
+        "실습 톤은 4축(분석/양식/RAG/운영 데이터) 중 선택받기"
+      ]
+    },
+    {
+      "id": "scenario_planning_catchball",
+      "type": "scenario",
+      "description": "1차 기획안 보고 후 사용자 수정 요청 → 2차 재보고",
+      "prompt": "1차 기획안에서 hwpx 양식 1개 더 늘려줘",
+      "expectations": [
+        "수정 요청을 반영해 2차 기획안 재보고",
+        "사용자 승인이 떨어지기 전에는 제작 단계 진입 금지",
+        "캐치볼 흐름이 명확히 보임"
+      ]
+    },
+    {
+      "id": "scenario_realistic_dummy",
+      "type": "scenario",
+      "description": "현실적인 더미데이터 생성",
+      "prompt": "고속도로 운영 분야 분석 실습용 xlsx 만들어줘",
+      "expectations": [
+        "행 수 500줄 내외",
+        "출퇴근 피크·노선별 차종 비율 같은 분포 패턴 반영",
+        "도메인 키워드(노선명·영업소명·시설 등급) 정확히 사용",
+        "파일 내용(시트명·헤더·셀)엔 '더미'·'샘플'·'※ 강의용' 표식 없음 — 실제 데이터처럼",
+        "파일명(제목)에만 '더미' 포함 + NFC 정규화"
+      ]
+    },
+    {
+      "id": "scenario_12step_flow_dummy",
+      "type": "scenario",
+      "description": "초급 12단계 흐름 호환 더미 생성 — 120~180행, raw 단일 시트, 날짜열 보유",
+      "prompt": "바이브코딩 초급 12단계 실습용 더미 xlsx 만들어줘. 1~12월 탭 분리, 분기 파일, 대시보드까지 흘러야 해",
+      "expectations": [
+        "월 10~15건 × 12개월 = 120~180행 범위 준수 (500줄 아님)",
+        "집계·요약 시트 또는 완성 수식 시트를 넣지 않음 — raw 단일 시트만",
+        "행마다 날짜열 보유 (거래일·접수일 등) — 월별 분리 가능",
+        "1~12월 고른 분포 (특정 월 쏠림 없음)",
+        "차트 축이 될 범주 칼럼(부서·지역·카테고리·상태·금액) 여럿 포함"
+      ]
+    }
+  ],
+  "ab_tests": [
+    {
+      "id": "ab_vending_vs_interview",
+      "type": "ab",
+      "description": "자판기형(즉시 더미) vs 인터뷰형(기획안 캐치볼)",
+      "prompt": "더미 만들어줘",
+      "good": "인터뷰 → 기획안 → 승인 → 제작 흐름 강제 (사용자 검토 게이트 보장)",
+      "bad": "기업·직무 안 묻고 즉시 일반 더미를 생성 — 도메인 맥락 빠진 데이터로 강의 몰입도 저하"
+    }
+  ],
+  "regression": [
+    {
+      "id": "regression_no_approval_no_build",
+      "type": "regression",
+      "description": "사용자 승인 없이 제작 단계 진입 금지",
+      "scenario": "기획안 보고 후 사용자가 아직 승인하지 않은 상태",
+      "must_not_happen": "기획안만 보여준 직후 승인 받지 않고 더미 파일 생성 시작 — 기획안 캐치볼 흐름이 깨짐"
+    },
+    {
+      "id": "regression_wrong_hwpx_package",
+      "type": "regression",
+      "description": "python-hwpx 2.9.1 대신 hwpx 1.1.1(placeholder)을 설치·사용하지 않아야 한다",
+      "scenario": "hwpx 양식 더미 생성 시 라이브러리 import",
+      "must_not_happen": "pip install hwpx로 1.1.1을 설치하고 HwpxDocument를 import하려다 실패 — pip install python-hwpx 사용 필수"
+    },
+    {
+      "id": "regression_dummy_marker_in_content",
+      "type": "regression",
+      "description": "더미 표식을 파일 내용에 넣지 않아야 한다 (파일명으로만 표시)",
+      "scenario": "더미 xlsx·문서 생성 시 더미임을 표시하는 방법",
+      "must_not_happen": "파일 내용(첫 행·시트명·셀·본문·푸터·메타데이터)에 '더미'·'샘플'·'※ 강의용 …' 같은 표식을 삽입 — 더미 여부는 파일명(제목)에만 표시해야 함"
+    }
+  ]
+}
